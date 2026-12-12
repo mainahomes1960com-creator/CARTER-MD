@@ -4,5 +4,8 @@
   "dependencies": {
     "@whiskeysockets/baileys": "6.5.0",
     "pino": "9.3.2"
+  },
+  "overrides": {
+    "libsignal": "npm:libsignal@2.0.1"
   }
 }
