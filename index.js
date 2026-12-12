@@ -1,6 +1,7 @@
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
 const P = require('pino');
 const PREFIX = '.';
+const BOT_NUMBER = '254701547767';
 
 const CMDS = {
 general: ['menu','ping','alive','info','owner','help','about','rules','speed','uptime','profile','id','time','date','weather','quote','fact','bible','quran','prayer'],
@@ -17,8 +18,14 @@ group: ['tagall','hidetag','link','revoke','info2','members','admins','welcome',
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('session');
   const { version } = await fetchLatestBaileysVersion();
-  const sock = makeWASocket({ version, logger: P({ level: 'silent' }), printQRInTerminal: true, auth: state, browser: ['CARTER-MD', 'Chrome', '1.0'] });
+  const sock = makeWASocket({ version, logger: P({ level: 'silent' }), printQRInTerminal: false, auth: state, browser: ['CARTER-MD', 'Chrome', '1.0'] });
   sock.ev.on('creds.update', saveCreds);
+  if (!sock.authState.creds.registered) {
+    await new Promise(r => setTimeout(r, 3000));
+    const code = await sock.requestPairingCode(BOT_NUMBER);
+    console.log('=== CARTER-MD PAIRING CODE: ' + code + ' ===');
+    console.log('Go to WhatsApp > Linked Devices > Link with phone number > Enter this code');
+  }
   sock.ev.on('connection.update', (u) => {
     if (u.connection === 'open') console.log('CARTER-MD connected!');
     if (u.connection === 'close' && u.lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut) start();
