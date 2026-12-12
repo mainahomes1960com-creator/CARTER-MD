@@ -2,7 +2,7 @@
   "name": "carter-md",
   "main": "index.js",
   "dependencies": {
-    "@whiskeysockets/baileys": "6.6.0"
+    "@whiskeysockets/baileys": "6.5.0",
     "pino": "9.3.2"
   }
 }
