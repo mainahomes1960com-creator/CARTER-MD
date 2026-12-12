@@ -1,4 +1,5 @@
-const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
+const http = require('http');
+http.createServer((req,res)=>{res.end('CARTER-MD is running')}).listen(process.env.PORT || 3000);const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
 const P = require('pino');
 const PREFIX = '.';
 const BOT_NUMBER = '254701547767';
