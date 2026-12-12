@@ -1,11 +1,19 @@
 {
   "name": "carter-md",
+  "version": "1.0.0",
+  "description": "Simple WhatsApp Bot",
   "main": "index.js",
-  "dependencies": {
-    "@whiskeysockets/baileys": "6.5.0",
-    "pino": "9.3.2"
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "pm2": "pm2 start index.js --name carter-md"
   },
-  "overrides": {
-    "libsignal": "npm:libsignal@2.0.1"
-  }
-}
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.24",
+    "@vitalets/google-translate-api": "^1.2.1",
+    "axios": "^1.7.7",
+    "chalk": "^4.1.2",
+   
